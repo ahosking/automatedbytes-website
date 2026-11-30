@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Automated Bytes - People-centric IT &amp; automation</title>
 <meta name="description" content="Automated Bytes builds people-centric IT and automation: modern computing applied, security and privacy first. Proof-of-practice work is open source.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/square_logo.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -43,8 +41,8 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img class="logo-mark logo-on-light" src="assets/img/square_logo.png" alt="" width="34" height="34">
-      <img class="logo-mark logo-on-dark" src="assets/img/square_logo_reversed.png" alt="" width="34" height="34">
+      <img class="logo-mark logo-on-light" src="assets/img/square_logo.png" alt="" width="48" height="48">
+      <img class="logo-mark logo-on-dark" src="assets/img/square_logo_reversed.png" alt="" width="48" height="48">
       Automated Bytes
     </a>
     <nav class="main-nav" aria-label="Primary">
@@ -75,7 +73,10 @@
           <a class="btn btn-secondary" href="services.html">See what we do</a>
         </div>
       </div>
-      <img class="hero-art illustration" src="assets/img/illustration-automation.svg" alt="A sequence of workflow steps connecting into one automated step, with a small gear accent" width="400" height="300">
+      <div class="hero-art hero-mark">
+        <img class="logo-on-light" src="assets/img/square_logo.png" alt="" width="256" height="256">
+        <img class="logo-on-dark" src="assets/img/square_logo_reversed.png" alt="" width="256" height="256">
+      </div>
     </div>
   </section>
 
@@ -108,8 +109,8 @@
     </div>
   </section>
 
-  <section class="panel-dark" aria-labelledby="proof-heading">
-    <img class="swirl-decor swirl-tr" src="assets/img/swirl.svg" alt="" width="480" height="336">
+  <section class="panel-dark panel-feature" aria-labelledby="proof-heading">
+    <img class="swirl-decor swirl-tr swirl-tone" src="assets/img/swirl-tone.svg" alt="" width="480" height="336">
     <div class="wrap">
       <span class="eyebrow">Open source</span>
       <h2 id="proof-heading">Proof, not promises</h2>
@@ -126,6 +127,48 @@
           <p><a href="projects.html">Read more about Inner Flare →</a></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calc-heading" data-calc hidden>
+    <div class="wrap calc-grid">
+      <div>
+        <span class="eyebrow">Drudgery calculator</span>
+        <h2 id="calc-heading">What is one repetitive task costing you?</h2>
+        <p class="lede">Pick something your team does by hand. The maths runs in your browser: nothing you type here is sent anywhere.</p>
+      </div>
+      <form class="calc-form card" data-calc-form>
+        <div class="field">
+          <label for="calc-task">The task <span class="optional">(optional)</span></label>
+          <input id="calc-task" name="task" type="text" autocomplete="off" maxlength="80" aria-describedby="calc-task-hint">
+          <p class="hint" id="calc-task-hint">For example: setting up a new laptop, or copying invoices into a spreadsheet.</p>
+        </div>
+        <div class="calc-row">
+          <div class="field">
+            <label for="calc-minutes">Minutes each time</label>
+            <input id="calc-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="600" step="1" value="15" required>
+          </div>
+          <div class="field">
+            <label for="calc-times">How many times</label>
+            <input id="calc-times" name="times" type="number" inputmode="numeric" min="1" max="500" step="1" value="5" required>
+          </div>
+          <div class="field">
+            <label for="calc-period">Per</label>
+            <select id="calc-period" name="period">
+              <option value="day">Working day</option>
+              <option value="week" selected>Week</option>
+              <option value="month">Month</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-people">People doing it</label>
+            <input id="calc-people" name="people" type="number" inputmode="numeric" min="1" max="1000" step="1" value="1" required>
+          </div>
+        </div>
+        <output class="calc-result" for="calc-minutes calc-times calc-period calc-people" aria-live="polite" data-calc-result></output>
+        <p class="calc-assumptions">Assumes 230 working days, 48 working weeks and a 37.5-hour week.</p>
+        <a class="btn btn-primary" href="contact.html" data-calc-mail>Email us about this task</a>
+      </form>
     </div>
   </section>
 
@@ -151,6 +194,12 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <p class="footer-note">&copy; <span id="copyright-year">2026</span> Automated Bytes. People-centric IT and automation.</p>
+      <ul class="receipt" aria-label="What this page did" data-receipt>
+        <li data-receipt-item="third">0 third-party requests</li>
+        <li data-receipt-item="cookies">0 cookies</li>
+        <li data-receipt-item="weight" hidden></li>
+        <li><a href="https://github.com/ahosking/automatedbytes-website/actions/workflows/a11y.yml">WCAG 2.1 AA in all three themes, checked on every push</a></li>
+      </ul>
     </nav>
   </div>
 </footer>

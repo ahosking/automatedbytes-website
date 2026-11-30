@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact - Automated Bytes</title>
 <meta name="description" content="Get in touch with Automated Bytes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/square_logo.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -38,8 +36,8 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img class="logo-mark logo-on-light" src="assets/img/square_logo.png" alt="" width="34" height="34">
-      <img class="logo-mark logo-on-dark" src="assets/img/square_logo_reversed.png" alt="" width="34" height="34">
+      <img class="logo-mark logo-on-light" src="assets/img/square_logo.png" alt="" width="48" height="48">
+      <img class="logo-mark logo-on-dark" src="assets/img/square_logo_reversed.png" alt="" width="48" height="48">
       Automated Bytes
     </a>
     <nav class="main-nav" aria-label="Primary">
@@ -87,6 +85,12 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <p class="footer-note">&copy; <span id="copyright-year">2026</span> Automated Bytes. People-centric IT and automation.</p>
+      <ul class="receipt" aria-label="What this page did" data-receipt>
+        <li data-receipt-item="third">0 third-party requests</li>
+        <li data-receipt-item="cookies">0 cookies</li>
+        <li data-receipt-item="weight" hidden></li>
+        <li><a href="https://github.com/ahosking/automatedbytes-website/actions/workflows/a11y.yml">WCAG 2.1 AA in all three themes, checked on every push</a></li>
+      </ul>
     </nav>
   </div>
 </footer>

@@ -1,0 +1,13 @@
+{
+  "name": "automatedbytes-website",
+  "private": true,
+  "description": "Static site. No build step; these dev dependencies only power the accessibility and privacy check.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.48.0"
+  }
+}

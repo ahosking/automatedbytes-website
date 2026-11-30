@@ -4,10 +4,42 @@
    theme switched with [data-theme] on <html>.
 
    Visual language: bold geometric sans headlines, pill buttons,
-   alternating full-bleed dark/light panels with a brand "swirl"
-   accent - inspired by modern fintech marketing sites, built in
-   our own amber/orange-on-charcoal palette.
+   alternating full-bleed bands with a brand "swirl" accent.
+
+   Colour rule: orange belongs to the logo. The brand gradient
+   appears on the logo and on ONE swirl per page (the hero).
+   Interface chrome - buttons, nav state, toggles, eyebrows,
+   numbers, links - is neutral ink. --accent is kept only for
+   link hover and the focus ring.
    ============================================================ */
+
+/* ---------- Fonts (self-hosted: no third-party requests) ----------
+   Latin subsets from Fontsource, SIL OFL 1.1 - see assets/fonts/OFL-*.txt */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url("assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal; font-weight: 600; font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal; font-weight: 800; font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2");
+}
 
 /* ---------- Design tokens ---------- */
 :root,
@@ -19,12 +51,12 @@
   --muted: #55555a;
   --border: #8a8680;
   --border-soft: #d8d6d2;
-  --accent: #c44a0a;       /* AA text-safe accent */
+  --accent: #a84a18;       /* hover + focus only: 5.7:1 on white, 5.0:1 on band */
   --accent-strong: #e8590c; /* decorative / large UI only */
   --accent-soft: #f7941e;   /* gradient end, decorative only */
   --accent-ink: #ffffff;    /* text on solid --accent fills (nav pill, toggle, skip link) */
   --btn-primary-ink: #1b1b1d; /* text on the amber->orange gradient button: 6.9:1 -> 4.8:1 */
-  --focus: #c44a0a;
+  --focus: #a84a18;
   --focus-width: 2px;
   --card-bg: #ffffff;
   --code-bg: #efece7;
@@ -110,15 +142,25 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Body: Atkinson Hyperlegible Next (Braille Institute; distinct Il1 / 0O).
+     Headings and UI labels stay in Plus Jakarta Sans. */
+  font-family: "Atkinson Hyperlegible Next", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-body,
 input,
-button,
 textarea {
+  font-family: inherit;
+}
+
+button,
+.btn,
+.brand,
+.main-nav a,
+.eyebrow,
+.pillar-index {
   font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -141,12 +183,12 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
 }
 
-a:hover { text-decoration-thickness: 2.5px; }
+a:hover { color: var(--accent); text-decoration-thickness: 2.5px; }
 
 ul, ol {
   margin: 0 0 1em;
@@ -194,8 +236,8 @@ textarea:focus-visible,
   position: absolute;
   left: -999px;
   top: 0;
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--bg);
   padding: 0.6em 1em;
   z-index: 100;
   font-weight: 700;
@@ -215,6 +257,7 @@ textarea:focus-visible,
 
 main {
   display: block;
+  position: relative; /* anchors the scroll flow line */
 }
 
 section {
@@ -227,7 +270,7 @@ section {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--muted);
   margin-bottom: 0.8em;
 }
 
@@ -247,8 +290,23 @@ section {
 
 .panel-dark .lede { color: var(--panel-muted); }
 .panel-dark h1, .panel-dark h2, .panel-dark h3 { color: var(--panel-ink); }
-.panel-dark a:not(.btn) { color: var(--panel-link); }
-.panel-dark .eyebrow { color: var(--panel-link); }
+.panel-dark a:not(.btn) { color: var(--panel-ink); }
+.panel-dark a:not(.btn):hover { color: var(--panel-link); }
+.panel-dark .eyebrow { color: var(--panel-muted); }
+
+/* One feature band per page stays dark even in Light, so the page
+   keeps a strong rhythm without the Light theme being mostly dark. */
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .panel-feature {
+  --panel-bg: #1c1e22;
+  --panel-surface: #26282d;
+  --panel-ink: #f2f0ed;     /* 14.7:1 */
+  --panel-muted: #c9c6c1;   /* 9.8:1 */
+  --panel-border: #6b6e75;  /* 3.3:1 */
+  --panel-link: #f7941e;    /* 7.3:1, hover only */
+  --ink: #f2f0ed;
+  --bg: #1c1e22;
+  --focus: #f7941e;
+}
 
 .panel-dark + .panel-dark {
   border-top: 1px solid var(--panel-border);
@@ -278,6 +336,9 @@ section {
 /* Decorative only: never shown in High contrast, and pushed clear of
    copy on narrow screens where it would otherwise sit behind text. */
 [data-theme="contrast"] .swirl-decor { display: none; }
+
+.swirl-decor:not(.swirl-tone) { opacity: 0.85; } /* the one orange swirl */
+.swirl-decor.swirl-tone { opacity: 0.09; }
 
 @media (max-width: 760px) {
   .swirl-decor.swirl-tr { width: 260px; top: -7rem; right: -9rem; }
@@ -314,8 +375,8 @@ section {
 }
 
 .brand .logo-mark {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 9px;
 }
@@ -324,11 +385,11 @@ section {
 
 /* The mark's grey half disappears on dark grounds: swap in the
    reversed (light "b") variant for Dark and High contrast. */
-.logo-mark.logo-on-dark { display: none; }
-[data-theme="dark"] .logo-mark.logo-on-light,
-[data-theme="contrast"] .logo-mark.logo-on-light { display: none; }
-[data-theme="dark"] .logo-mark.logo-on-dark,
-[data-theme="contrast"] .logo-mark.logo-on-dark { display: block; }
+.logo-on-dark { display: none; }
+[data-theme="dark"] .logo-on-light,
+[data-theme="contrast"] .logo-on-light { display: none; }
+[data-theme="dark"] .logo-on-dark,
+[data-theme="contrast"] .logo-on-dark { display: block; }
 
 .main-nav {
   display: flex;
@@ -362,9 +423,10 @@ section {
 }
 
 .main-nav a[aria-current="page"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 /* ---------- Theme toggle ---------- */
@@ -389,8 +451,8 @@ section {
 }
 
 .theme-toggle button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .theme-toggle button:hover:not([aria-pressed="true"]) {
@@ -404,16 +466,16 @@ section {
   border-radius: var(--radius-pill);
   font-weight: 700;
   text-decoration: none;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--ink);
   min-height: 44px;
   line-height: 1.6;
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-soft), var(--accent-strong));
-  color: var(--btn-primary-ink);
-  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .btn-primary:hover {
@@ -422,16 +484,22 @@ section {
 
 .btn-secondary {
   background: transparent;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .btn-secondary:hover {
   background: var(--surface);
 }
 
+.panel-dark .btn-primary {
+  background: var(--panel-ink);
+  color: var(--panel-bg);
+  border-color: var(--panel-ink);
+}
+
 .panel-dark .btn-secondary {
   color: var(--panel-ink);
-  border-color: var(--panel-border);
+  border-color: var(--panel-ink);
 }
 
 .panel-dark .btn-secondary:hover {
@@ -444,7 +512,8 @@ section {
 }
 
 [data-theme="contrast"] .btn-primary {
-  background: var(--accent);
+  background: #ffffff;
+  color: #000000;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -485,7 +554,25 @@ section {
   background: var(--panel-surface);
   border-radius: var(--radius-lg);
   padding: 2rem;
+  position: relative;
+  z-index: 1;
 }
+
+/* Home hero: the logo is the art, and the one place orange lives. */
+.hero-mark {
+  max-width: 340px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 3rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 24px 48px -28px rgba(28, 30, 34, 0.3);
+}
+
+.hero-mark img { width: 100%; height: auto; }
+
+[data-theme="dark"] .hero-mark { border-color: var(--panel-border); box-shadow: none; }
+[data-theme="contrast"] .hero-mark { border: 2px solid #ffffff; box-shadow: none; }
 
 @media (max-width: 760px) {
   .hero-grid {
@@ -520,9 +607,9 @@ section {
 }
 
 .pillar-index {
-  font-size: 1.9rem;
+  font-size: 1rem;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--muted);
   line-height: 1;
   min-width: 2ch;
 }
@@ -603,10 +690,10 @@ section {
 .service-item h3 .tag {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.15em 0.6em;
 }
@@ -679,6 +766,123 @@ label {
   font-size: 0.85rem;
   max-width: 60ch;
 }
+
+/* ---------- Page receipt (footer) ----------
+   Third-party requests and cookies are counted live in the visitor's
+   browser by script.js; the AA claim is backed by .github/workflows/a11y.yml. */
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--panel-muted);
+}
+
+.receipt li { margin: 0; }
+.receipt li + li::before { content: "\00b7"; padding: 0 0.6em; }
+.receipt li[hidden] { display: none; }
+.receipt a { color: var(--panel-muted); }
+
+/* ---------- Flow line (scroll-drawn workflow) ----------
+   Decorative SVG built by script.js in the right gutter on wide screens.
+   Mid-grey (#8a8680) so it reads on light bands and dark bands alike. */
+.flow-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.flow-line .flow-track { stroke: #8a8680; stroke-opacity: 0.35; stroke-dasharray: 2 9; }
+.flow-line .flow-drawn { stroke: #8a8680; }
+.flow-line .flow-step { fill: transparent; stroke: #8a8680; transition: fill 0.3s ease; }
+.flow-line .flow-step.is-done { fill: #8a8680; }
+
+[data-theme="contrast"] .flow-line { display: none; }
+
+@media print {
+  .flow-line { display: none; }
+}
+
+/* ---------- Drudgery calculator (Home) ---------- */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+
+.calc-form { display: grid; gap: 1.2rem; }
+
+.calc-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end; /* inputs line up when a label wraps */
+}
+
+@media (max-width: 560px) {
+  .calc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field label { font-size: 0.95rem; }
+.field .optional { font-weight: 400; color: var(--muted); }
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5em 0.7em;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--border); /* 3:1+ against every surface */
+  border-radius: 10px;
+}
+
+[data-theme="contrast"] .field input,
+[data-theme="contrast"] .field select { border-width: 2px; }
+
+.hint {
+  margin: 0.35em 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.calc-result {
+  display: block;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 1.05rem;
+}
+
+.calc-result strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+[data-theme="contrast"] .calc-result { border: 2px solid #ffffff; }
+
+.calc-assumptions {
+  margin: -0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.calc-form .btn { justify-self: start; }
 
 /* ---------- Visually hidden (for accessible labels) ---------- */
 .visually-hidden {
