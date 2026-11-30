@@ -136,7 +136,12 @@
 
 html {
   color-scheme: light dark;
+  /* Anchor jumps, the skip link and focus scrolling stop below the sticky
+     header instead of under it. --header-h is kept current by script.js. */
+  scroll-padding-top: calc(var(--header-h, 5rem) + 1rem);
 }
+
+main:focus { outline: none; } /* focus target for the skip link only */
 
 body {
   margin: 0;
@@ -394,7 +399,7 @@ section {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -412,7 +417,7 @@ section {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
-  padding: 0.5em 0.85em;
+  padding: 0.5em 0.7em;
   border-radius: var(--radius-pill);
   border-bottom: none;
   display: inline-block;
@@ -896,17 +901,76 @@ label {
 
 /* ---------- Mobile nav spacing ---------- */
 @media (max-width: 680px) {
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .main-nav {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .main-nav ul {
-    gap: 0.4rem;
-  }
   section { padding: 3rem 0; }
   .hero { padding: 3rem 0 2.5rem; }
+}
+
+/* ---------- Collapsible nav (narrow screens) ----------
+   script.js adds a real <button> ("Menu") and the .nav-collapsible class.
+   Below the breakpoint the nav and theme toggle fold into that menu so the
+   sticky header stays one row. Without JS the nav stays visible and the
+   header stops being sticky, so it can never cover content. */
+.nav-toggle { display: none; }
+
+@media (max-width: 1060px) {
+  .site-header:not(.nav-collapsible) { position: static; }
+  .site-header:not(.nav-collapsible) .main-nav { width: 100%; }
+
+  .nav-collapsible .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+
+  .nav-collapsible .nav-toggle svg { width: 18px; height: 18px; }
+  .nav-collapsible .nav-toggle .icon-close { display: none; }
+  .nav-collapsible.nav-open .nav-toggle .icon-open { display: none; }
+  .nav-collapsible.nav-open .nav-toggle .icon-close { display: block; }
+
+  .nav-collapsible .main-nav { display: none; }
+
+  .nav-collapsible.nav-open .main-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.5rem 0 0.75rem;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+
+  .nav-collapsible.nav-open .main-nav ul {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .nav-collapsible.nav-open .main-nav a {
+    display: block;
+    padding: 0.7em 0.8em;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-collapsible.nav-open .theme-toggle { align-self: flex-start; }
+}
+
+[data-theme="contrast"] .nav-collapsible .nav-toggle { border-width: 2px; border-color: var(--ink); }
+
+/* Small phones: keep logo, name and Menu on one row. */
+@media (max-width: 420px) {
+  .header-inner { padding: 0.75rem 1rem; gap: 0.5rem; }
+  .brand { font-size: 1rem; gap: 0.5rem; }
+  .brand .logo-mark { width: 40px; height: 40px; }
+  .nav-collapsible .nav-toggle { padding: 0 0.85rem; }
 }
