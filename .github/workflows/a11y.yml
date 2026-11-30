@@ -1,0 +1,19 @@
+name: Accessibility and privacy check
+
+# Backs the footer receipt: every page, in every theme, must pass axe-core
+# (WCAG 2.1 A/AA) and make zero third-party requests.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check

@@ -71,11 +71,20 @@ domain. No outstanding placeholders.
 
 ## Design notes
 
-- Color system is derived entirely from the existing logo: amber→orange
-  gradient (`#F7941E` → `#E8590C`) as the single accent, near-black
-  charcoal (`#2A2A2D`) as the dark-mode base and light-mode ink, clean
-  neutrals/white as the light surface. No additional accent hues were
-  introduced.
+- Colour rule: **orange belongs to the logo.** The amber->orange gradient
+  (`#F7941E` -> `#E8590C`) appears on the logo mark and on one swirl per
+  page (the hero). Buttons, nav state, the theme toggle, eyebrows, numbers
+  and links are neutral ink; `--accent` is used only for link hover and the
+  focus ring. Other swirls use `swirl-tone.svg` at low opacity, and all
+  swirls are hidden in High Contrast.
+- Bands: in Light, full-bleed panels are a warm light band, with one
+  `.panel-feature` band per page kept dark for rhythm. Dark and High
+  Contrast keep panels dark.
+- Logo: `square_logo.png` on light grounds, `square_logo_reversed.png`
+  (light "b") on dark; swapped per theme with `.logo-on-light` /
+  `.logo-on-dark`. On Home the logo is the hero art.
+- Type: Plus Jakarta Sans for headings and UI labels; Atkinson Hyperlegible
+  Next for body text at 18px.
 - Home (`index.html`) is the one Decide/Learn surface and the only page
   with a hero. The other five pages are informational/Configure-leaning:
   content-first, no feature-tile grids, no icon-topper cards, no fake
@@ -83,3 +92,31 @@ domain. No outstanding placeholders.
 - Illustrations are original flat-style SVGs in the brand palette (see
   `assets/img/CREDITS.md` for why they're hand-built rather than
   downloaded unDraw files, and how to swap in real unDraw assets later).
+
+## Footer receipt, flow line and calculator
+
+- **Receipt** (footer of every page): third-party requests, cookies and
+  page weight are counted live in the visitor's browser by `script.js`
+  (Performance API + `document.cookie`); nothing is sent anywhere. The
+  static HTML text is the no-JS fallback. The "WCAG 2.1 AA in all three
+  themes" line links to the CI check below, so keep that check green.
+- **Fonts are self-hosted** (`assets/fonts/`, SIL OFL) so the receipt can
+  honestly say 0 third-party requests. Don't re-add Google Fonts or any
+  external script without changing the receipt.
+- **Flow line**: a decorative SVG drawn down the right-hand gutter as you
+  scroll, with a step marker at each section boundary. Built by
+  `script.js`; only appears when the gutter is at least 72px wide;
+  fully drawn and static with reduced motion; hidden in High Contrast
+  and print.
+- **Drudgery calculator** (Home): client-side only. The section is
+  `hidden` in the HTML and revealed by `script.js`, so no-JS visitors
+  never see a dead form. "Email us about this task" builds a `mailto:`
+  with their numbers.
+
+## Checks
+
+`npm install && npm run check` runs `scripts/check-site.mjs`: every page
+in every theme through axe-core (WCAG 2.1 A/AA) and fails on any
+third-party request. The same check runs in GitHub Actions on every push
+(`.github/workflows/a11y.yml`). The dev dependencies exist only for this
+check; the site itself still has no build step.

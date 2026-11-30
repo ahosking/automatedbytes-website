@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false">
+  <!-- Tone-on-tone swirl for dark bands. The orange swirl.svg is used once per page, in the hero. -->
+  <path d="M-20 340
+           C 60 420, 180 420, 230 330
+           C 280 240, 200 160, 130 190
+           C 70 215, 70 290, 140 300
+           C 230 312, 300 220, 360 150
+           C 430 70, 540 40, 620 90"
+        stroke="#f2f0ed" stroke-width="26" stroke-linecap="round" fill="none"/>
+</svg>
