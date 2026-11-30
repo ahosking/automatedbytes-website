@@ -22,20 +22,22 @@
   --accent: #c44a0a;       /* AA text-safe accent */
   --accent-strong: #e8590c; /* decorative / large UI only */
   --accent-soft: #f7941e;   /* gradient end, decorative only */
-  --accent-ink: #ffffff;    /* text on accent-filled buttons */
+  --accent-ink: #ffffff;    /* text on solid --accent fills (nav pill, toggle, skip link) */
+  --btn-primary-ink: #1b1b1d; /* text on the amber->orange gradient button: 6.9:1 -> 4.8:1 */
   --focus: #c44a0a;
   --focus-width: 2px;
   --card-bg: #ffffff;
   --code-bg: #efece7;
   --shadow: 0 1px 2px rgba(42, 42, 45, 0.08);
-  /* Full-bleed dark panels (hero / CTA / footer) - a fixed dark
-     band independent of the light/dark/contrast toggle, the way
-     the reference design always keeps those sections dark. */
-  --panel-bg: #22262a;
-  --panel-surface: #2c3136;
-  --panel-ink: #f6f4f1;
-  --panel-muted: #c7c4bf;
-  --panel-border: #40454a;
+  /* Full-bleed panels (hero / CTA / footer). In Light they are a
+     warm light band, so choosing Light actually gives a light page;
+     Dark and High contrast keep them dark. */
+  --panel-bg: #f3f0ea;
+  --panel-surface: #ffffff;
+  --panel-ink: #2a2a2d;
+  --panel-muted: #55555a;   /* 6.5:1 on --panel-bg */
+  --panel-border: #8a8680;  /* 3.2:1 on --panel-bg */
+  --panel-link: #a84a18;    /* 5.0:1 on --panel-bg */
   --radius-lg: 28px;
   --radius-md: 16px;
   --radius-pill: 999px;
@@ -53,6 +55,7 @@
   --accent-strong: #f7941e;
   --accent-soft: #e8590c;
   --accent-ink: #1b1b1d;
+  --btn-primary-ink: #1b1b1d;
   --focus: #f7941e;
   --focus-width: 2px;
   --card-bg: #242426;
@@ -63,6 +66,7 @@
   --panel-ink: #f2f0ed;
   --panel-muted: #b8b6b2;
   --panel-border: #333333;
+  --panel-link: #f7941e;
 }
 
 [data-theme="contrast"] {
@@ -77,6 +81,7 @@
   --accent-strong: #ffb400;
   --accent-soft: #ffb400;
   --accent-ink: #000000;
+  --btn-primary-ink: #000000;
   --focus: #ffb400;
   --focus-width: 3px;
   --card-bg: #000000;
@@ -87,6 +92,7 @@
   --panel-ink: #ffffff;
   --panel-muted: #ffffff;
   --panel-border: #ffffff;
+  --panel-link: #ffb400;
   --radius-lg: 10px;
   --radius-md: 8px;
 }
@@ -241,8 +247,8 @@ section {
 
 .panel-dark .lede { color: var(--panel-muted); }
 .panel-dark h1, .panel-dark h2, .panel-dark h3 { color: var(--panel-ink); }
-.panel-dark a:not(.btn) { color: var(--accent-soft); }
-.panel-dark .eyebrow { color: var(--accent-soft); }
+.panel-dark a:not(.btn) { color: var(--panel-link); }
+.panel-dark .eyebrow { color: var(--panel-link); }
 
 .panel-dark + .panel-dark {
   border-top: 1px solid var(--panel-border);
@@ -269,7 +275,13 @@ section {
   .swirl-decor { display: none; }
 }
 
-[data-theme="contrast"] .swirl-decor { opacity: 0.3; }
+/* Decorative only: never shown in High contrast, and pushed clear of
+   copy on narrow screens where it would otherwise sit behind text. */
+[data-theme="contrast"] .swirl-decor { display: none; }
+
+@media (max-width: 760px) {
+  .swirl-decor.swirl-tr { width: 260px; top: -7rem; right: -9rem; }
+}
 
 /* ---------- Header / Nav ---------- */
 .site-header {
@@ -309,6 +321,14 @@ section {
 }
 
 .brand:hover { text-decoration: none; }
+
+/* The mark's grey half disappears on dark grounds: swap in the
+   reversed (light "b") variant for Dark and High contrast. */
+.logo-mark.logo-on-dark { display: none; }
+[data-theme="dark"] .logo-mark.logo-on-light,
+[data-theme="contrast"] .logo-mark.logo-on-light { display: none; }
+[data-theme="dark"] .logo-mark.logo-on-dark,
+[data-theme="contrast"] .logo-mark.logo-on-dark { display: block; }
 
 .main-nav {
   display: flex;
@@ -392,7 +412,7 @@ section {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-soft), var(--accent-strong));
-  color: var(--accent-ink);
+  color: var(--btn-primary-ink);
   border-color: transparent;
 }
 
@@ -421,6 +441,10 @@ section {
 [data-theme="contrast"] .btn {
   border-width: 3px;
   border-radius: 6px;
+}
+
+[data-theme="contrast"] .btn-primary {
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -488,6 +512,7 @@ section {
   display: grid;
   gap: 0.8rem;
   align-items: start;
+  align-content: start; /* stop stretched rows pushing headings to different heights */
   padding: 1.8rem;
   background: var(--card-bg);
   border: 1px solid var(--border-soft);
