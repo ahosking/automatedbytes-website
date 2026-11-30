@@ -51,6 +51,11 @@ values in `styles.css`.
 
 - Semantic landmarks: `header` / `nav` / `main` / `footer` on every page.
 - Visible "Skip to content" link, first focusable element on every page.
+- Sticky header stays one row at every width: below 1060px the nav and
+  theme toggle fold into a "Menu" button (`aria-expanded`, Escape closes
+  it). `scroll-padding-top` tracks the header height, so the skip link,
+  anchor jumps and keyboard focus never land underneath it. Without JS
+  the nav stays visible and the header isn't sticky on narrow screens.
 - Logical heading order (one `h1` per page, `h2`/`h3` nested correctly).
 - All interactive elements are native `<a>`/`<button>` elements, reachable
   by keyboard, with a visible `:focus-visible` outline (thicker in

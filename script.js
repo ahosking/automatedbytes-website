@@ -243,7 +243,57 @@
     update();
   }
 
+
+  /* ---------- Header: collapsible nav + live height ----------
+     Adds the Menu button (narrow screens only, via CSS), keeps --header-h
+     in sync so scroll-padding-top always clears the sticky header. */
+  function initHeader() {
+    var header = document.querySelector(".site-header");
+    var inner = header && header.querySelector(".header-inner");
+    var nav = header && header.querySelector(".main-nav");
+    if (!nav || !inner) return;
+    if (!nav.id) nav.id = "primary-nav";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", nav.id);
+    btn.innerHTML =
+      '<svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+      '<svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      "<span>Menu</span>";
+    inner.insertBefore(btn, nav);
+    header.classList.add("nav-collapsible");
+
+    function setOpen(open) {
+      header.classList.toggle("nav-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function () {
+      setOpen(!header.classList.contains("nav-open"));
+    });
+    header.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("nav-open")) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    function measure() {
+      document.documentElement.style.setProperty("--header-h", Math.ceil(header.getBoundingClientRect().height) + "px");
+    }
+    measure();
+    if (window.ResizeObserver) {
+      new ResizeObserver(measure).observe(header);
+    } else {
+      window.addEventListener("resize", measure);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initHeader();
+
     var toggle = document.querySelector(".theme-toggle");
     if (toggle) {
       buildToggle(toggle);
